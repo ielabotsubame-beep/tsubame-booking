@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ハウスクリーニング ご予約フォーム｜家ラボつばめクリーン</title>
+<title>エアコンクリーニング ご予約フォーム｜家ラボつばめクリーン</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
@@ -244,7 +244,7 @@ P51G2kasp5tGP0dT/Wiit446o90jmll9NbNiDTNVP/LlJ+Y/xp66Lqz/APLtt/3pFH9aKKqWNmui/r5k
 BEPqWNXYPCFupBubmWU+i/KP8aKKxljKz62OiOBox3V/U17TTbOxH+jW8aH+9jJ/PrVqiiuZycnds6oxUVaKsFFFFIYUUUUAFFFF
 ABRRRQB//9k=" alt="家ラボつばめクリーン" width="120" height="120">
   <div class="shop">家ラボつばめクリーン</div>
-  <h1>ハウスクリーニング <span style="display:inline-block">ご予約フォーム</span></h1>
+  <h1>エアコンクリーニング <span style="display:inline-block">ご予約フォーム</span></h1>
   <p class="lead">お掃除する場所と数を選ぶと概算が出ます。送信後すぐに確認メールが届き、作業日は担当者よりご連絡のうえ確定します。</p>
   <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 2 480 54 720 28S1200 4 1440 26V56H0Z" fill="#f2f8fd"/><path d="M0 40C260 16 520 54 760 34S1220 18 1440 36" fill="none" stroke="#9fd0f7" stroke-width="3"/></svg>
 </header>
@@ -263,14 +263,6 @@ ABRRRQB//9k=" alt="家ラボつばめクリーン" width="120" height="120">
       <div id="rows_acopt"></div>
     </section>
 
-    <details class="cat fold" id="fold_water">
-      <summary class="cat-h">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3.6 4.3 6.2 7.6 6.2 10.8a6.2 6.2 0 0 1-12.4 0c0-3.2 2.6-6.5 6.2-10.8z"/><path d="M9.3 14.2a2.8 2.8 0 0 0 2.7 2.8"/></svg></span>
-        <div><b>水回り</b><span id="water_sum">浴室・レンジフード・キッチン・トイレ・洗面台</span></div>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-      </summary>
-      <div id="rows_water"></div>
-    </details>
 
     <div class="est" aria-live="polite"><div class="l">💰 概算金額</div><div class="v">¥<span id="e_total">0</span><small> 円（税込・駐車場代別）</small></div>
       <div class="d" id="e_quote">「料金はお見積り」の項目は含まれていません。担当者よりご案内します。</div></div>
@@ -366,12 +358,7 @@ const ITEMS = [
   { k:"outdoor",   cat:"acopt", name:"室外機クリーニング",       price:4000 },
   { k:"drain",     cat:"acopt", name:"ドレンホース洗浄",         price:2500 },
   { k:"set2",      cat:"acopt", name:"2点セット", desc:"抗菌コート＋室外機清掃", price:5000, normal:6500 },
-  { k:"set3",      cat:"acopt", name:"3点セット", desc:"抗菌コート＋室外機清掃＋ドレンホース洗浄", price:7000, normal:9000 },
-  { k:"bath",      cat:"water", name:"浴室",                     price:15000, max:5 },
-  { k:"hood",      cat:"water", name:"レンジフード",             price:15000, max:5 },
-  { k:"kitchen",   cat:"water", name:"キッチン",                 price:13000, max:5 },
-  { k:"toilet",    cat:"water", name:"トイレ",                   price:8000,  max:5 },
-  { k:"washbasin", cat:"water", name:"洗面台",                   price:6000,  max:5 }
+  { k:"set3",      cat:"acopt", name:"3点セット", desc:"抗菌コート＋室外機清掃＋ドレンホース洗浄", price:7000, normal:9000 }
 ];
 const UNIT = { ac:"台", acopt:"台", water:"か所" };
 const st = Object.fromEntries(ITEMS.map(i => [i.k, i.def || 0]));
@@ -454,11 +441,6 @@ function render(){
   const c = calc();
   showTotal(c.total);
   $("#e_quote").style.display = c.quote ? "block" : "none";
-  // 水回りを閉じていても、選んだ数がわかるようにする
-  const water = ITEMS.filter(i => i.cat === "water" && st[i.k] > 0);
-  const ws = $("#water_sum");
-  ws.textContent = water.length ? "選択中：" + water.map(i => i.name + " " + st[i.k] + "か所").join("、") : "浴室・レンジフード・キッチン・トイレ・洗面台";
-  ws.classList.toggle("on", water.length > 0);
   const ac = acTotal();
   document.querySelectorAll(".ctr button").forEach(b => {
     const it = ITEMS.find(i => i.k === b.dataset.k), d = +b.dataset.d;
@@ -478,7 +460,7 @@ render();
 
 $("#f").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!ITEMS.some(it => it.cat !== "acopt" && st[it.k] > 0)) { alert("お掃除する場所（エアコンか水回り）を1つ以上選んでください。"); return; }
+  if (!ITEMS.some(it => it.cat !== "acopt" && st[it.k] > 0)) { alert("エアコンの台数を1台以上選んでください。"); return; }
   // スマホ（特にiPhone）はブラウザの入力チェックの吹き出しが出ず、ボタンが無反応に見えるため自前でチェック
   const LABELS = { name:"お名前", phone:"電話番号", email:"メールアドレス", area:"エリア", address:"ご住所", date1:"作業日第一希望", date2:"作業日第二希望", date3:"作業日第三希望" };
   const fm = $("#f");
