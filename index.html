@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="家ラボつばめクリーンのハウスクリーニング・エアコンクリーニング予約フォーム。お掃除する場所と数を選ぶと概算が出ます。">
+<meta name="description" content="家ラボつばめクリーンのエアコンクリーニング予約フォーム。エアコンの台数とオプションを選ぶと概算が出ます。">
 <style>
   :root{--bg:#f2f8fd;--card:#fff;--ink:#1d2b3a;--muted:#5b6c7e;--line:#d9e7f4;--brand:#0b5fb8;--brand-dk:#084a91;--sky:#5cb3f5;--soft:#e8f3fd;--leaf:#4a9a3a;--ok:#1f8a70;--warn:#b4532a}
   *{box-sizing:border-box}
@@ -321,15 +321,8 @@ ABRRRQB//9k=" alt="家ラボつばめクリーン" width="120" height="120">
     <label>駐車場 <small>駐車場代は別途実費</small></label>
     <select name="parking"><option>敷地内に駐車可</option><option>近隣コインパーキング利用</option><option>相談したい</option></select>
 
-    <label>上記以外にもご相談いただけます <small>任意・料金は担当者からご案内します</small></label>
-    <div class="chks">
-      <label><input type="checkbox" name="consult" value="ガラス清掃">ガラス清掃</label>
-      <label><input type="checkbox" name="consult" value="床清掃">床清掃</label>
-      <label><input type="checkbox" name="consult" value="その他のお掃除">その他（備考にご記入ください）</label>
-    </div>
-
     <label>ご要望・備考</label>
-    <textarea name="note" placeholder="設置場所、メーカー、気になる症状、10年以上の機種かどうか、その他のお掃除のご相談内容 など"></textarea>
+    <textarea name="note" placeholder="設置場所、メーカー、気になる症状、10年以上の機種かどうか など"></textarea>
     <label>紹介コード <small>任意・ご家族やお知り合いから紹介された方</small></label>
     <input name="ref_code" id="ref_code" placeholder="例：R0929-311" autocomplete="off">
     <div class="refnote" id="refnote">ご紹介ありがとうございます。紹介コードが入っています。</div>
